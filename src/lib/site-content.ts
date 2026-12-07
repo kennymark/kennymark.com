@@ -8,7 +8,7 @@ export type SiteProject = {
   status?: string;
   company?: string;
   description: string;
-  image: string;
+  image?: string;
   gallery?: string[];
   link?: string | null;
   source?: string | null;
@@ -20,11 +20,9 @@ export type SiteProject = {
 
 export const skills = skillTypes;
 export const homepageProjects = mainProjects;
-export const portfolioProjects = topProjects;
+export const portfolioProjects: SiteProject[] = [...topProjects, ...extraProjects];
 export const shortlinks = redirects;
 
-const allProjects = [...topProjects, ...extraProjects] as SiteProject[];
-
 export function getProjectBySlug(slug: string): SiteProject | undefined {
-  return allProjects.find((project) => slugify(project.name) === slug);
+  return portfolioProjects.find((project) => slugify(project.name) === slug);
 }

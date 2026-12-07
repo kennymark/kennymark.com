@@ -1,5 +1,13 @@
 const featuredProjects = [
   {
+    name: 'Stillroom',
+    description:
+      'A native macOS app for reviewing, organizing, and editing photo collections. Compare similar shots, flag and rate your picks, then refine them with adjustments, masks, and film looks. Photo analysis runs on the Mac.',
+    image: '/screenshots/stillroom-review.webp',
+    gallery: ['/screenshots/stillroom-edit.webp'],
+    showCase: true,
+  },
+  {
     name: 'Togetha',
     status: 'live',
     company: 'Moradia',

@@ -2,9 +2,6 @@ import { titleCase } from '@lib/title-case';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { getProjectBySlug } from '@/lib/site-content';
 
-type Project = NonNullable<ReturnType<typeof getProjectBySlug>>;
-type ProjectWithGallery = Project & { gallery?: string[] };
-
 export const Route = createFileRoute('/project/$slug')({
   loader: ({ params }) => {
     const project = getProjectBySlug(params.slug);
@@ -19,7 +16,7 @@ export const Route = createFileRoute('/project/$slug')({
 });
 
 function ProjectDetailRoute() {
-  const project = Route.useLoaderData() as ProjectWithGallery;
+  const project = Route.useLoaderData();
   const isMobile = project.tag === 'mobile';
   const gallery = project.gallery ?? [];
   const extraShots = gallery.filter((src: string) => src !== project.image);
@@ -89,30 +86,32 @@ function ProjectDetailRoute() {
         ) : null}
       </header>
 
-      <section className='space-y-3'>
-        <div className='flex items-center justify-between border-t border-[color:var(--line-strong)] pt-4'>
-          <p className='label'>Cover</p>
-          <p className='label num'>001</p>
-        </div>
-        <figure
-          className={`overflow-hidden border border-[color:var(--line)] ${
-            isMobile
-              ? 'flex aspect-[16/9] items-center justify-center bg-[color:var(--accent-soft)] px-6 py-10'
-              : 'bg-[color:var(--surface-2)]'
-          }`}
-        >
-          <img
-            src={project.image}
-            alt={project.name}
-            loading='lazy'
-            className={
+      {project.image ? (
+        <section className='space-y-3'>
+          <div className='flex items-center justify-between border-t border-[color:var(--line-strong)] pt-4'>
+            <p className='label'>Cover</p>
+            <p className='label num'>001</p>
+          </div>
+          <figure
+            className={`overflow-hidden border border-[color:var(--line)] ${
               isMobile
-                ? 'h-full w-auto max-w-[28%] object-contain shadow-2xl shadow-black/30 ring-1 ring-black/10'
-                : 'h-auto w-full'
-            }
-          />
-        </figure>
-      </section>
+                ? 'flex aspect-[16/9] items-center justify-center bg-[color:var(--accent-soft)] px-6 py-10'
+                : 'bg-[color:var(--surface-2)]'
+            }`}
+          >
+            <img
+              src={project.image}
+              alt={project.name}
+              loading='lazy'
+              className={
+                isMobile
+                  ? 'h-full w-auto max-w-[28%] object-contain shadow-2xl shadow-black/30 ring-1 ring-black/10'
+                  : 'h-auto w-full'
+              }
+            />
+          </figure>
+        </section>
+      ) : null}
 
       {extraShots.length ? (
         <section className='space-y-3'>

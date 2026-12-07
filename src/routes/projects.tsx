@@ -4,7 +4,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { portfolioProjects } from '@/lib/site-content';
 
-const tabs = ['showcase', 'fullstack', 'frontend', 'mobile'] as const;
+const tabs = ['all', 'showcase', 'fullstack', 'frontend', 'mobile'] as const;
 
 export const Route = createFileRoute('/projects')({
   component: ProjectsRoute,
@@ -15,9 +15,10 @@ export const Route = createFileRoute('/projects')({
 });
 
 function ProjectsRoute() {
-  const [active, setActive] = useState<(typeof tabs)[number]>('showcase');
+  const [active, setActive] = useState<(typeof tabs)[number]>('all');
 
   const projects = useMemo(() => {
+    if (active === 'all') return portfolioProjects;
     if (active === 'showcase') return portfolioProjects.filter((p) => p.showCase);
     return portfolioProjects.filter((p) => p.tag === active);
   }, [active]);
@@ -35,8 +36,7 @@ function ProjectsRoute() {
           <span className='text-[color:var(--accent)]'>built</span>.
         </h1>
         <p className='max-w-xl text-[color:var(--muted)]'>
-          A mix of client work, personal projects, and experiments. Filter by discipline or scroll
-          the lot.
+          A mix of client work, personal projects, and experiments. Select a project to learn more.
         </p>
       </section>
 
@@ -123,26 +123,28 @@ function ProjectsRoute() {
                   ) : null}
                 </div>
 
-                <div className='col-span-12 md:col-span-3'>
-                  <div
-                    className={`relative overflow-hidden border border-[color:var(--line)] ${
-                      project.tag === 'mobile'
-                        ? 'flex aspect-[4/3] items-center justify-center bg-[color:var(--accent-soft)] p-4'
-                        : 'aspect-[4/3] bg-[color:var(--surface-2)]'
-                    }`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      loading='lazy'
-                      className={
+                {project.image ? (
+                  <div className='col-span-12 md:col-span-3'>
+                    <div
+                      className={`relative overflow-hidden border border-[color:var(--line)] ${
                         project.tag === 'mobile'
-                          ? 'h-full w-auto max-w-[55%] object-contain shadow-xl shadow-black/20 ring-1 ring-black/10 transition-transform duration-700 group-hover:scale-[1.04]'
-                          : 'h-full w-full object-cover object-[left_top] transition-transform duration-700 group-hover:scale-[1.04]'
-                      }
-                    />
+                          ? 'flex aspect-[4/3] items-center justify-center bg-[color:var(--accent-soft)] p-4'
+                          : 'aspect-[4/3] bg-[color:var(--surface-2)]'
+                      }`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        loading='lazy'
+                        className={
+                          project.tag === 'mobile'
+                            ? 'h-full w-auto max-w-[55%] object-contain shadow-xl shadow-black/20 ring-1 ring-black/10 transition-transform duration-700 group-hover:scale-[1.04]'
+                            : 'h-full w-full object-cover object-[left_top] transition-transform duration-700 group-hover:scale-[1.04]'
+                        }
+                      />
+                    </div>
                   </div>
-                </div>
+                ) : null}
               </Link>
             </li>
           ))}
