@@ -11,7 +11,7 @@ import { useMemo } from 'react';
 import { NewsletterForm } from '@/components/site/newsletter-form';
 
 const getPost = createServerFn({ method: 'GET' })
-  .inputValidator((slug: string) => slug)
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     const post = await getArticleByPath(slug);
     if (!post?.markdown) return null;
